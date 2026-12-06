@@ -1,8 +1,8 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
-  const path = (req.query.path as string) || 'chat/completions';
-  const targetUrl = `https://vsegpt.ru{path}`;
+  const cleanPath = (req.url || '').replace(/^\/api\/vsegpt\/?/, '');
+  const targetUrl = `https://vsegpt.ru{cleanPath}`;
 
   try {
     const response = await fetch(targetUrl, {
