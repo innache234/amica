@@ -1,15 +1,17 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
-  const cleanPath = (req.url || '').replace(/^\/api\/vsegpt\/?/, '');
+  const rawPath = (req.url || '').replace(/^\/api\/vsegpt\/?/, '').split('?')[0];
+  const cleanPath = rawPath.replace(/\/+$/, '');
   const targetUrl = `https://vsegpt.ru{cleanPath}`;
+  const apiKey = process.env.VSEGPT_API_KEY || 'sk-or-vis-2706f5-f0e4f917b5adcd11b74bc7d6f46bd5be3898342106e2193fa486ed4f7fd7e731';
 
   try {
     const response = await fetch(targetUrl, {
       method: req.method || 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${process.env.VSEGPT_API_KEY}`,
+        'Authorization': `Bearer ${apiKey}`,
       },
       body: req.method !== 'GET' ? JSON.stringify(req.body) : undefined,
     });
