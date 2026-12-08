@@ -5,12 +5,12 @@ import { GoogleAnalytics } from '@next/third-parties/google';
 import Script from 'next/script'
 
 export default function Document() {
-  const title = "Amica - Where Empathy Meets AI";
-  const description = "Amica is your personal 3D companion that can communicate via natural voice chat and vision, with an emotion engine that allows Amica to express feelings, complete tasks and engage on her own.";
-  const imageUrl = "https://amica.arbius.ai/ogp.png";
+  const title = "Студия «ИНАЧЕ» — Живой 3D-ассистент «И»";
+  const description = "Интерактивный 3D-консультант студии контента «ИНАЧЕ»: отвечает на вопросы об услугах, видеообучении и 3D-персонажах 24/7.";
+  const imageUrl = "/office.png";
 
   return (
-    <Html lang="en">
+    <Html lang="ru">
       <Head>
         <meta name="description" content={description} />
         <meta property="og:title" content={title} />
