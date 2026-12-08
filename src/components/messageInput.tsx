@@ -241,7 +241,7 @@ export default function MessageInput({
           <input
             type="text"
             ref={inputRef}
-            placeholder={config("chatbot_backend") === "moshi" ? "Disabled in moshi chatbot" : "Write message here..."}
+            placeholder={config("chatbot_backend") === "moshi" ? "Чат отключён" : "Напишите ваш вопрос..."}
             onChange={handleInputChange}
             onKeyDown={(e) => {
               if (e.key === "Enter") {
