@@ -403,7 +403,7 @@ export default function Home() {
       {/* Subconcious stored prompt text */}
       {showSubconciousText && <SubconciousText messages={subconciousLogs}/>}
 
-      <AddToHomescreen />
+      {/* <AddToHomescreen /> */}
 
       <Alert />
     </div>
